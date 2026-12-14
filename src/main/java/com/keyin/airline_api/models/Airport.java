@@ -4,8 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
+@Table(name = "airports")
 public class Airport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,8 +18,18 @@ public class Airport {
 
     private String name;
     private String code;
+
     private String city;
     private String country;
+
+    @OneToMany(mappedBy = "airport")
+    private List<Gate> gates = new ArrayList<>();
+
+    @OneToMany(mappedBy = "departureAirport")
+    private List<Flight> departureFlights = new ArrayList<>();
+
+    @OneToMany(mappedBy = "arrivalAirport")
+    private List<Flight> arrivalFlights = new ArrayList<>();
 
     public Airport() {
     }
