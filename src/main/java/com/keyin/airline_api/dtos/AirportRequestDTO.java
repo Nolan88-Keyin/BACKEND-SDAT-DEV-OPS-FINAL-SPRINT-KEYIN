@@ -1,4 +1,4 @@
-package com.keyin.backend.airport.dto;
+package com.keyin.airline_api.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -13,6 +13,9 @@ public record AirportRequestDTO(
         String code,
 
         @NotBlank(message = "Country is required")
-        String country
+        String country,
+
+        @NotBlank(message = "City is required")
+        String city
 
 ) {}
