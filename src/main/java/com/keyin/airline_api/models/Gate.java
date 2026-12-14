@@ -8,8 +8,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
+@Table(name = "gates")
 public class Gate {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,6 +29,9 @@ public class Gate {
     @ManyToOne
     @JoinColumn(name = "airport_id")
     private Airport airport;
+
+    @OneToMany(mappedBy = "gate")
+    private List<Flight> flights = new ArrayList<>();
 
     public Gate() {
     }
@@ -74,5 +82,13 @@ public class Gate {
 
     public void setAirport(Airport airport) {
         this.airport = airport;
+    }
+
+    public List<Flight> getFlights() {
+        return flights;
+    }
+
+    public void setFlights(List<Flight> flights) {
+        this.flights = flights;
     }
 }
