@@ -1,10 +1,8 @@
-package com.keyin.airline_api.aircraft;
+package com.keyin.airline_api.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.keyin.airlineapi.airport.Airport;
-import com.keyin.airlineapi.passenger.Passenger;
 import jakarta.persistence.*;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 import java.util.List;
 
@@ -18,6 +16,10 @@ public class Aircraft {
     private String type;
     private String airlineName;
     private int numberOfPassengers;
+
+    @ManyToOne
+    @JoinColumn(name = "airline_id")
+    private Airline airline;
 
     @JsonIgnore
     @ManyToMany(mappedBy = "aircraft")
@@ -76,6 +78,14 @@ public class Aircraft {
 
     public void setAirports(List<Airport> airports) {
         this.airports = airports;
+    }
+
+    public Airline getAirline() {
+        return airline;
+    }
+
+    public void setAirline(Airline airline) {
+        this.airline = airline;
     }
 
 }
