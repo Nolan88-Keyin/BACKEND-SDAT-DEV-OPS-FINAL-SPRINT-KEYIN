@@ -3,7 +3,9 @@ package com.keyin.airline_api.service;
 import com.keyin.airline_api.models.Flight;
 import com.keyin.airline_api.repositories.FlightRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -30,7 +32,7 @@ public class FlightService {
             flight.setId(id);
             return flightRepository.save(flight);
         }
-        return null;
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Flight not found");
     }
 
     public void deleteFlight(Long id) {

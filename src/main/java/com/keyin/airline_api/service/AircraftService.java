@@ -7,7 +7,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -34,12 +36,10 @@ public class AircraftService {
 
     // Updates an existing aircraft's properties while preserving its ID.
     public Aircraft updateAircraft(Long id, Aircraft aircraftDetails) {
-        Aircraft aircraft = aircraftRepository.findById(id).orElse(null);
-        if (aircraft == null) {
-            return null;
-        }
+        Aircraft aircraft = aircraftRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Aircraft not found"));
 
-        BeanUtils.copyProperties(aircraftDetails, aircraft, "id", "passengers");
+        BeanUtils.copyProperties(aircraftDetails, aircraft, "id", "airports");
         return aircraftRepository.save(aircraft);
     }
 
