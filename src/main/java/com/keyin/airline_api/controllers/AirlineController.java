@@ -29,6 +29,13 @@ public class AirlineController {
         return ResponseEntity.ok(airlineService.getAirlineById(airlineId).orElseThrow());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Airline> updateAirline(@PathVariable Long id, @RequestBody Airline airline) {
+        return airlineService.updateAirline(id, airline)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     @DeleteMapping("{id}")
     public ResponseEntity<String> deleteAirline(@PathVariable Long id) {
         airlineService.deleteAirline(id);

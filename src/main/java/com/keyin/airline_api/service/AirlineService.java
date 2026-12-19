@@ -22,6 +22,14 @@ public class AirlineService {
         return airlineRepository.findById(airlineId);
     }
 
+    public Optional<Airline> updateAirline(Long id, Airline details) {
+        return airlineRepository.findById(id).map(airline -> {
+            airline.setName(details.getName());
+            airline.setAirlineCode(details.getAirlineCode());
+            return airlineRepository.save(airline);
+        });
+    }
+
     public Iterable<Airline> getAllAirlines() {
         return airlineRepository.findAll();
     }

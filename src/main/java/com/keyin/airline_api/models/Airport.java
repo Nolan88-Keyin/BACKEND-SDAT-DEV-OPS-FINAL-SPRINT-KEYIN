@@ -1,5 +1,6 @@
 package com.keyin.airline_api.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,12 +24,15 @@ public class Airport {
     private String country;
 
     @OneToMany(mappedBy = "airport")
+    @JsonIgnore
     private List<Gate> gates = new ArrayList<>();
 
     @OneToMany(mappedBy = "departureAirport")
+    @JsonIgnore
     private List<Flight> departureFlights = new ArrayList<>();
 
     @OneToMany(mappedBy = "arrivalAirport")
+    @JsonIgnore
     private List<Flight> arrivalFlights = new ArrayList<>();
 
     public Airport() {
