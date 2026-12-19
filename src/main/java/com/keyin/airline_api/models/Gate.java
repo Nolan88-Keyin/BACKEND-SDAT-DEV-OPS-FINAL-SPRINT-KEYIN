@@ -30,8 +30,11 @@ public class Gate {
     @JoinColumn(name = "airport_id")
     private Airport airport;
 
-    @OneToMany(mappedBy = "gate")
-    private List<Flight> flights = new ArrayList<>();
+    @OneToMany(mappedBy = "departureGate")
+    private List<Flight> departureFlights = new ArrayList<>();
+
+    @OneToMany(mappedBy = "arrivalGate")
+    private List<Flight> arrivalFlights = new ArrayList<>();
 
     public Gate() {
     }
@@ -84,11 +87,19 @@ public class Gate {
         this.airport = airport;
     }
 
-    public List<Flight> getFlights() {
-        return flights;
+    public List<Flight> getDepartureFlights() {
+        return departureFlights;
     }
 
-    public void setFlights(List<Flight> flights) {
-        this.flights = flights;
+    public void setDepartureFlights(List<Flight> departureFlights) {
+        this.departureFlights = departureFlights;
+    }
+
+    public List<Flight> getArrivalFlights() {
+        return arrivalFlights;
+    }
+
+    public void setArrivalFlights(List<Flight> arrivalFlights) {
+        this.arrivalFlights = arrivalFlights;
     }
 }
