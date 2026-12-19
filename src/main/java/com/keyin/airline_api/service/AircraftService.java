@@ -1,6 +1,8 @@
-package com.keyin.airlineapi.aircraft;
+package com.keyin.airline_api.service;
 
-import com.keyin.airlineapi.airport.Airport;
+import com.keyin.airline_api.models.Aircraft;
+import com.keyin.airline_api.models.Airport;
+import com.keyin.airline_api.repositories.AircraftRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.beans.BeanUtils;
