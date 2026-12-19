@@ -22,10 +22,6 @@ public class Aircraft {
     private Airline airline;
 
     @JsonIgnore
-    @ManyToMany(mappedBy = "aircraft")
-    private List<Passenger> passengers;
-
-    @JsonIgnore
     @ManyToMany
     private List<Airport> airports;
 
@@ -62,14 +58,6 @@ public class Aircraft {
 
     public void setNumberOfPassengers(int numberOfPassengers) {
         this.numberOfPassengers = numberOfPassengers;
-    }
-
-    public List<Passenger> getPassengers() {
-        return passengers;
-    }
-
-    public void setPassengers(List<Passenger> passengers) {
-        this.passengers = passengers;
     }
 
     public List<Airport> getAirports() {
