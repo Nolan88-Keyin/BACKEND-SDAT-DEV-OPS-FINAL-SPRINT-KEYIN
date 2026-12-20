@@ -38,4 +38,26 @@ public class FlightService {
     public void deleteFlight(Long id) {
         flightRepository.deleteById(id);
     }
+
+    public List<Flight> getArrivals(Long airportId) {
+        return flightRepository.findByArrivalAirport_Id(airportId);
+    }
+
+    public List<Flight> getDepartures(Long airportId) {
+        return flightRepository.findByDepartureAirport_Id(airportId);
+    }
+
+    public List<Flight> getFlightsByAirportId(Long airportId) {
+        return flightRepository.findByArrivalAirport_IdOrDepartureAirport_Id(airportId, airportId);
+    }
+
+    public Flight updateFlightStatus(Long id, String status) {
+        Flight flight = flightRepository.findById(id).orElse(null);
+
+        if (flight != null) {
+            flight.setStatus(status);
+            return flightRepository.save(flight);
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Flight not found");
+    }
 }
