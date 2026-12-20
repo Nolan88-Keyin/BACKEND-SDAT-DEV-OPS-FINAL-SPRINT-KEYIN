@@ -8,6 +8,9 @@ A Spring Boot REST API for the Semester 4 Final Sprint. It provides airport, air
 
 [Frontend repository](https://github.com/Nolan88-Keyin/FRONTEND-SDAT-DEV-OPS-FINAL-SPRINT-KEYIN.git)
 
+## Project Board
+[Project Board](https://github.com/users/Nolan88-Keyin/projects/5)
+
 ## Contributors
 - Rebecca Miller
 - Nolan Butt
