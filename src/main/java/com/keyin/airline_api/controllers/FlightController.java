@@ -39,4 +39,25 @@ public class FlightController {
     public void deleteFlight(@PathVariable Long id) {
         flightService.deleteFlight(id);
     }
+
+    @GetMapping("/arrivals/{airportId}")
+    public List<Flight> getArrivals(@PathVariable Long airportId) {
+        return flightService.getArrivals(airportId);
+    }
+
+    @GetMapping("/departures/{airportId}")
+    public List<Flight> getDepartures(@PathVariable Long airportId) {
+        return flightService.getDepartures(airportId);
+    }
+
+    @GetMapping("/airport/{airportId}")
+    public List<Flight> getFlightsByAirport(@PathVariable Long airportId) {
+        return flightService.getFlightsByAirportId(airportId);
+    }
+
+    @PutMapping("/{id}/status")
+    public Flight updateFlightStatus(@PathVariable Long id, @RequestParam String status) {
+        return flightService.updateFlightStatus(id, status);
+    }
+
 }
