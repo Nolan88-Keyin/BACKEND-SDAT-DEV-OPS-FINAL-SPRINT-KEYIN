@@ -4,6 +4,7 @@ services:
     environment:
       - MYSQL_DATABASE=airport_db
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
       - MYSQL_USER=airport_user
       - MYSQL_PASSWORD=${DB_PASSWORD}
     volumes:
@@ -15,7 +16,7 @@ services:
       retries: 10
 
   airport-api:
-    build: ..
+    build: .
     ports:
       - "127.0.0.1:8080:8080"
     environment:
